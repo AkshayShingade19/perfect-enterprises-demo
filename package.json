@@ -1,0 +1,23 @@
+{
+  "name": "perfect-enterprises-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PERFECT ENTERPRISES - Business Management & Billing Software",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "node server/dist/index.js",
+    "seed:demo": "npm run seed:demo -w server",
+    "test": "npm run test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
