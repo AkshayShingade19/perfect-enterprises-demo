@@ -141,9 +141,9 @@ export function AppShell() {
 
       {/* Sidebar */}
       <aside className={cn(
-        'fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-ink-100 bg-white transition-transform duration-200 lg:translate-x-0',
+        'fixed inset-y-0 left-0 z-50 flex h-screen h-[100dvh] w-[min(84vw,264px)] flex-col overscroll-contain border-r border-ink-100 bg-white transition-transform duration-200 lg:translate-x-0',
         mobileOpen ? 'translate-x-0' : '-translate-x-full',
-      )}>
+      )} id="app-navigation" aria-label="Main navigation">
         <div className="flex h-16 items-center justify-between border-b border-ink-100 px-4">
           <NavLink to="/dashboard" className="flex min-w-0 items-center gap-2.5">
             <BrandMark />
@@ -196,12 +196,12 @@ export function AppShell() {
       {/* Main */}
       <div className="lg:pl-[264px]">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-ink-100 bg-white/85 px-3 backdrop-blur sm:px-5">
-          <button onClick={() => setMobileOpen(true)} className="rounded-xl p-2 text-ink-500 hover:bg-ink-50 lg:hidden" aria-label="Open menu">
+          <button onClick={() => setMobileOpen(true)} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-ink-500 hover:bg-ink-50 lg:hidden" aria-label="Open menu" aria-expanded={mobileOpen} aria-controls="app-navigation">
             <Menu size={20} />
           </button>
 
           <button onClick={() => setSearchOpen(true)}
-            className="group flex h-9 max-w-[420px] flex-1 items-center gap-2 rounded-xl border border-ink-200 bg-ink-50/60 px-3 text-left text-[13px] text-ink-400 transition hover:border-ink-300 hover:bg-white">
+            className="group flex h-10 min-w-0 max-w-[420px] flex-1 items-center gap-2 rounded-xl border border-ink-200 bg-ink-50/60 px-2.5 text-left text-[13px] text-ink-400 transition hover:border-ink-300 hover:bg-white sm:px-3">
             <Search size={15} />
             <span className="flex-1 truncate">Search invoices, customers, products…</span>
             <span className="hidden items-center gap-0.5 rounded-md border border-ink-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-ink-400 sm:flex">
@@ -251,7 +251,7 @@ export function AppShell() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1500px] px-3 py-5 sm:px-5 lg:px-7">
+        <main className="mx-auto min-w-0 w-full max-w-[1500px] px-3 py-4 sm:px-5 sm:py-5 lg:px-7">
           <Suspense fallback={<div className="py-24"><PageLoader /></div>}>
             <Outlet />
           </Suspense>

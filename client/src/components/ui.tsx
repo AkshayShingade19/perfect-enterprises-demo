@@ -314,8 +314,8 @@ export function DataTable<T>({ columns, rows, rowKey, loading, empty, onRowClick
   dense?: boolean;
 }) {
   return (
-    <div className={cn('overflow-x-auto', className)}>
-      <table className="w-full min-w-full border-collapse">
+    <div className={cn('overflow-x-auto overscroll-x-contain', className)} role="region" aria-label="Scrollable table" tabIndex={0}>
+      <table className="w-full min-w-[640px] border-collapse lg:min-w-full">
         <thead>
           <tr className="border-b border-ink-100 bg-ink-50/60">
             {columns.map((c) => (

@@ -4,13 +4,19 @@
 
 @layer base {
   * { @apply border-ink-100; }
-  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  html { min-height: 100%; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body { @apply bg-canvas text-ink-900 font-sans; }
   input, select, textarea, button { font: inherit; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  #root { min-height: 100vh; min-height: 100dvh; }
   ::selection { @apply bg-brand-200 text-ink-900; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full border-2 border-transparent bg-clip-padding; }
   ::-webkit-scrollbar-thumb:hover { @apply bg-ink-300; }
+}
+
+@media (max-width: 639px) {
+  input, select, textarea { font-size: 16px; }
 }
 
 @layer components {
