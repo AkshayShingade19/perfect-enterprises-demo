@@ -2,22 +2,16 @@ services:
   - type: web
     name: perfect-enterprises-demo
     runtime: docker
-    plan: starter
+    plan: free
     region: singapore
     autoDeployTrigger: off
     healthCheckPath: /api/health
-    disk:
-      name: demo-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATA_DIR
-        value: /var/data
+        value: /tmp/data
       - key: DB_PATH
-        value: /var/data/perfect-enterprises.db
-      - key: PORT
-        value: "10000"
+        value: /tmp/data/perfect-enterprises.db
       - key: JWT_SECRET
         generateValue: true
